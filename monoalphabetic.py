@@ -25,13 +25,16 @@ def main():
 
     key = load_key()
     text = load_text()
-    decrypted = key.keys()
-    print(decrypted)
+    decrypted = list(key.keys())
+    decipher = ''
+    print(len(decrypted))
 
     for c in text:
         if c in decrypted:
-            c = key[c]
+            decipher = decipher + key[c]
+        elif c:
+            decipher = decipher + c
 
-    print(text)
+    print(decipher)
 
 main()
