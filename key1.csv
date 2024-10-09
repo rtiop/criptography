@@ -1,8 +1,27 @@
 cipher, plain, certainty
+A,c, tentative
 B,i, tentative
+C,o, possible
+D,v
+E,y
+F,b
+G,l
+H,k
+I,f
 J,t, likely
+K,q
+L,m,tentative
 M,a, likely
 N,d, likely
+O,z
 P,h, likely
+Q,p
+R,s, likely
+S,j
 T,n, likely
+U,u, tentative
+V,r
+W,g, tentative
 X,e, very likely
+Y,w
+Z,x
