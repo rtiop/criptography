@@ -1,8 +1,8 @@
-cipher, plain
-B,i
-J,t
-M,a
-N,d
-P,h
-T,n
-X,e
+cipher, plain, certainty
+B,i, tentative
+J,t, likely
+M,a, likely
+N,d, likely
+P,h, likely
+T,n, likely
+X,e, very likely
