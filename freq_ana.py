@@ -1,4 +1,3 @@
-import cs50
 from sys import argv
 
 
