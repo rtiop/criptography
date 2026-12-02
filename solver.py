@@ -2,9 +2,10 @@ import csv
 from sys import argv
 import re
 
-DICT_PATH = "words.txt"
+DICT_PATH = "google-10000-english.txt"
+ALPHABET = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
 
-def load_text(path):
+def load_text():
     with open(argv[1]) as file:
         ciphertext = file.read()
         ciphertext = ciphertext.upper()
@@ -21,29 +22,30 @@ def load_dictionary(path):
     return ans
 
 def analyze_frequency(text):
-    frequencies = {"A": 0,"B": 0,"C": 0,"D": 0,"E": 0,"F": 0,"G": 0,"H": 0,"I": 0,"J": 0,"K": 0,"L": 0,"M": 0,
-                   "N": 0,"O": 0,"P": 0,"Q": 0,"R": 0,"S": 0,"T": 0,"U": 0,"V": 0,"W": 0,"X": 0,"Y": 0,"Z": 0,}
+    frequencies = {}
     n = 0
     for c in text:
         if c.isalpha() == True:
             c = c.upper()
+            if not c in frequencies.keys():
+                frequencies[c] = 1
+                continue
             frequencies[c] += 1
             n +=1
 
-    for x in frequencies:
-        frequencies[x] = frequencies[x]/n
-    return frequencies
+    # Return the relative frequencies
+    return {x:frequencies[x]/n for x in frequencies}
 
 def decrypt(ciphertext, key):
     decrypted = list(key.keys())
     decipher = ''
     
     for c in ciphertext:
-        if not c.isalpha():
-            continue
-        if c in decrypted:
+        if not c.isalpha() and not c == ".":
+            decipher = decipher + c
+        elif c in decrypted:
             decipher = decipher + key[c]
-        elif c:
+        else:
             decipher = decipher + "."
     return decipher
 
@@ -53,46 +55,64 @@ def evaluate_key(ciphertext, key, dict):
     legal words.
     """
     solution = decrypt(ciphertext, key)
+    #print(solution)
     # extract all words from the solution
-    content = set(re.findall(r'^[A-Za-z.]+$', solution))
+    content = re.findall(r'[A-Za-z.]+', solution)
+    #print(content)
     length = len(content)
     correct = 0
     for word in content:
         for possible in dict:
-            if len(re.findall(word, dict)):
+            if re.match(word, possible):
                 correct += 1
+                break
     return (correct/length)*len(key)
 
 def improve_key(ciphertext, key, dict, frequencies):
-    
-    if len(key) == 26:
-        return (key, evaluate_key(ciphertext, key, dict))
+    """Recursive function adding letter to keys one at a time
+    """
 
-    #Deciding which letter to try and decrypt next based on how common it is
+    print(decrypt(ciphertext, key))
+
     undeciphered = [letter for letter in frequencies if not letter in key.keys()]
+    unassigned = [letter for letter in ALPHABET if not letter in key.values()]
+
+    # Base case: all letters decoded
+    if undeciphered == []:
+        return [key, evaluate_key(ciphertext, key, dict)]
+
     maxf = 0
+    # Decode the next most common letter
     for letter in undeciphered:
-        if frequencies[letter] > maxf:
+        if frequencies[letter] >= maxf:
             maxf = frequencies[letter]
             next = letter
 
-    
+    best = [key, evaluate_key(ciphertext, key, dict)]
+    nextkey = key.copy()
+    for s in unassigned:
+        nextkey[next] = s
+        current = [nextkey, evaluate_key(ciphertext, nextkey, dict)]
+        print(s + str(current[1]/len(current[0])))
+        if best[1] < current[1]:
+            best = [nextkey.copy(), current[1]]
+            
+
+    ans = improve_key(ciphertext, best[0], dict, frequencies)
+    return ans
 
 
 
 def main():
 
     words = load_dictionary(DICT_PATH)
-    cipherpath = argv[1] 
-    ciphertext = load_text(cipherpath)
+    ciphertext = load_text()
     frequencies = analyze_frequency(ciphertext)
 
-    # maxfreq = max(frequencies.items())
+    optkey = improve_key(ciphertext, {}, words, frequencies)
 
-    key = {"E": max(frequencies, key=frequencies.get)}
-
-    
-
+    print(optkey)
+    print(decrypt(ciphertext, optkey[0]))
 
 
 main()
