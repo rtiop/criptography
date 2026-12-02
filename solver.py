@@ -11,6 +11,8 @@ def load_text(path):
     return ciphertext
 
 def load_dictionary(path):
+    """Opens a file containing a list of valid English words and returns as a set.
+    """
     ans = set()
     with open(path, 'r') as words:
         data = csv.reader(words)
@@ -42,7 +44,7 @@ def decrypt(ciphertext, key):
         if c in decrypted:
             decipher = decipher + key[c]
         elif c:
-            decipher = decipher + "*"
+            decipher = decipher + "."
     return decipher
 
 def evaluate_key(ciphertext, key, dict):
@@ -52,13 +54,31 @@ def evaluate_key(ciphertext, key, dict):
     """
     solution = decrypt(ciphertext, key)
     # extract all words from the solution
-    content = set(re.findall(r'^[A-Za-z*]+$', solution))
+    content = set(re.findall(r'^[A-Za-z.]+$', solution))
     length = len(content)
     correct = 0
     for word in content:
-        if word in dict:
-            correct += 1
-    return correct/length
+        for possible in dict:
+            if len(re.findall(word, dict)):
+                correct += 1
+    return (correct/length)*len(key)
+
+def improve_key(ciphertext, key, dict, frequencies):
+    
+    if len(key) == 26:
+        return (key, evaluate_key(ciphertext, key, dict))
+
+    #Deciding which letter to try and decrypt next based on how common it is
+    undeciphered = [letter for letter in frequencies if not letter in key.keys()]
+    maxf = 0
+    for letter in undeciphered:
+        if frequencies[letter] > maxf:
+            maxf = frequencies[letter]
+            next = letter
+
+    
+
+
 
 def main():
 
@@ -66,7 +86,8 @@ def main():
     cipherpath = argv[1] 
     ciphertext = load_text(cipherpath)
     frequencies = analyze_frequency(ciphertext)
-    maxfreq = max(frequencies.items())
+
+    # maxfreq = max(frequencies.items())
 
     key = {"E": max(frequencies, key=frequencies.get)}
 
