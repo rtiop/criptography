@@ -2,7 +2,7 @@ import csv
 from sys import argv
 import re
 
-DICT_PATH = "google-10000-english.txt"
+DICT_PATH = "dictionaries/google-10000-english.txt"
 ALPHABET = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
 
 def load_text():

@@ -1,5 +1,12 @@
+"""
+Manual solver for Caesar ciphers: given a key as CSV, decodes a text.
+Argv: 1) the text, 2) the key.
+"""
+
 import csv
 from sys import argv, exit
+
+
 
 key = {}
 
@@ -8,7 +15,7 @@ def load_key():
     try:
         key_file = argv[2]
     except:
-        sys.exit(1)
+        exit(1)
     with open(key_file) as key_csv:
         reader = csv.reader(key_csv)
         for row in reader:
