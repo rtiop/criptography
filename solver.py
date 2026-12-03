@@ -14,11 +14,12 @@ def load_text():
 def load_dictionary(path):
     """Opens a file containing a list of valid English words and returns as a set.
     """
-    ans = set()
+    ans = ["" for i in range(40)]
     with open(path, 'r') as words:
         data = csv.reader(words)
         for row in data:
-            ans.add(row[0].upper())
+            l =  len(row[0].upper())
+            ans[l] = ans[l] + "\n"+ row[0].upper()
     return ans
 
 def analyze_frequency(text):
@@ -49,7 +50,7 @@ def decrypt(ciphertext, key):
             decipher = decipher + "."
     return decipher
 
-def evaluate_key(ciphertext, key, dict):
+def evaluate_key(ciphertext, key):
     """"Function that takes in a key and a ciphertext
     and evaluates said key's performance based on a dict of 
     legal words.
@@ -60,13 +61,13 @@ def evaluate_key(ciphertext, key, dict):
     length = len(content)
     correct = 0
     for word in content:
-        for possible in dict:
-            if re.match(word, possible):
-                correct += 1
-                break
+        l = len(word)
+        if not re.search(word, words[l]) is None:
+            #print(re.search(word, words))
+            correct += 1
     return (correct/length)*len(key)
 
-def improve_key(ciphertext, key, dict, frequencies):
+def improve_key(ciphertext, key, frequencies):
     """Recursive function adding letter to keys one at a time
     """
 
@@ -77,21 +78,21 @@ def improve_key(ciphertext, key, dict, frequencies):
 
     # Base case: all letters decoded
     if undeciphered == []:
-        return [key, evaluate_key(ciphertext, key, dict)]
+        return [key, evaluate_key(ciphertext, key)]
 
     maxf = 0
-    # Decode the next most common letter
+    # Find the next most common letter not yet decoded
     for letter in undeciphered:
         if frequencies[letter] >= maxf:
             maxf = frequencies[letter]
             next = letter
 
     # Evaluate the next possible keys, adding one letter
-    best = [[key, evaluate_key(ciphertext, key, dict)]]
+    best = [[key, evaluate_key(ciphertext, key)]]
     nextkey = key.copy()
     for s in unassigned:
         nextkey[next] = s
-        current = [nextkey, evaluate_key(ciphertext, nextkey, dict)]
+        current = [nextkey, evaluate_key(ciphertext, nextkey)]
         if best[0][1] < current[1] and current[1] / len(current[0]) > 0.8:
             best.append([nextkey.copy(), current[1]])
 
@@ -103,7 +104,7 @@ def improve_key(ciphertext, key, dict, frequencies):
     ans = None  
     i = 0
     while True:
-        ans = improve_key(ciphertext, best[i][0], dict, frequencies)
+        ans = improve_key(ciphertext, best[i][0], frequencies)
         if ans != None:
             return ans
         i+=1
@@ -113,12 +114,13 @@ def improve_key(ciphertext, key, dict, frequencies):
 
 
 def main():
-
+    global words 
     words = load_dictionary(DICT_PATH)
+    print(words)
     ciphertext = load_text()
     frequencies = analyze_frequency(ciphertext)
 
-    optkey = improve_key(ciphertext, {}, words, frequencies)
+    optkey = improve_key(ciphertext, {}, frequencies)
 
     print(optkey[0])
     print(f"Score: {optkey[1]/len(optkey[0])}")

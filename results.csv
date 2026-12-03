@@ -6,13 +6,13 @@ heading, wordcount, result, percentageknown
 "Sandpiper, E. Bishop", 160, "Nearly all", 0.82
 "Claude short text", 50, "Not solved"
 "Kevin Zhou-Advice for Introductory Physics", 61, "Solved", 0.92
-"US Constitution Preamble", 52, "Not solved"
+"US Constitution Preamble", 52, "Nearly all", 0.88
 "Opening paragraph The Hobbit", 52, "Not solved"
 "Beginning of Don Quixote", 79, "Not solved"
 "Maintenance of Racial Harmony Act 2025, Singapore (opening)", 115, "Not solved"
 "Little Elephant's Christmas opening", 154, "Not solved"
-"Anthropic IPO prospectus (opening)", 120, "Not solved"
+"Anthropic IPO prospectus (opening)", 120, "Solved", 0.89
 "The Road not Taken, Frost", 144, "Solved", 0.95
 "Hamlet's Monologue", 276, "Solved", 0.84
 "First inaugural address FDR", 154, "Nearly all", 0.86
-"This is Water, first paragraph", 69, "Nearly all", 0.92
+"This is Water, first paragraph", 69, "Solved", 0.94
