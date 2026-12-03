@@ -1,18 +1,26 @@
 heading, wordcount, result, percentageknown
-"Daniel 5:5-12", 315, "Solved"
+"Daniel 5:5-12", 315, "Solved", 0.85
 "PhysiX announcement", 113, "Solved", 0.96
-"The Economist, Youngsters are AI-proofing their future careers",179 ,"Solved"
-"Wikipedia: Substitution cipher", 24, "Some words"
+"The Economist, Youngsters are AI-proofing their future careers",179 ,"Solved", 0.93
+"Wikipedia: Substitution cipher", 24, "Not solved", 0
 "Sandpiper, E. Bishop", 160, "Nearly all", 0.82
-"Claude short text", 50, "Not solved"
 "Kevin Zhou-Advice for Introductory Physics", 61, "Solved", 0.92
 "US Constitution Preamble", 52, "Nearly all", 0.88
-"Opening paragraph The Hobbit", 52, "Not solved"
-"Beginning of Don Quixote", 79, "Not solved"
-"Maintenance of Racial Harmony Act 2025, Singapore (opening)", 115, "Not solved"
-"Little Elephant's Christmas opening", 154, "Not solved"
+"Opening paragraph The Hobbit", 52, "Not solved", 0
+"Beginning of Don Quixote", 79, "Nearly all", 0.80
+"Maintenance of Racial Harmony Act 2025, Singapore (opening)", 115, "Solved", 0.90
 "Anthropic IPO prospectus (opening)", 120, "Solved", 0.89
 "The Road not Taken, Frost", 144, "Solved", 0.95
 "Hamlet's Monologue", 276, "Solved", 0.84
 "First inaugural address FDR", 154, "Nearly all", 0.86
 "This is Water, first paragraph", 69, "Solved", 0.94
+"The Fifth Amendment", 108, "Not solved", 0
+"Opening paragraph 1984", 55, "Not solved", 0
+"Second paragraph 1984", 176, "Solved", 0.85
+"P2 IPhO 2025", 59, "Solved", 0.90
+"Advice for analysis", 80, "Not solved", 0
+"First paragraph Analysis textbook", 102, "Solved", 0.91
+"Google 10 things we know to be true, 1", 114, "Solved", 0.96
+"The Game of Nim, D. Morin", 54, "Solved", 0.95
+"Steve Jobs Stanford, ending", 113, "Solved", 0.89
+"Macron-For sure", 63, "Solved", 0.94

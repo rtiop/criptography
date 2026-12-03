@@ -116,7 +116,6 @@ def improve_key(ciphertext, key, frequencies):
 def main():
     global words 
     words = load_dictionary(DICT_PATH)
-    print(words)
     ciphertext = load_text()
     frequencies = analyze_frequency(ciphertext)
 
