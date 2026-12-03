@@ -55,10 +55,8 @@ def evaluate_key(ciphertext, key, dict):
     legal words.
     """
     solution = decrypt(ciphertext, key)
-    #print(solution)
-    # extract all words from the solution
+    # Extract all words from the solution
     content = re.findall(r'[A-Za-z.]+', solution)
-    #print(content)
     length = len(content)
     correct = 0
     for word in content:
@@ -72,7 +70,7 @@ def improve_key(ciphertext, key, dict, frequencies):
     """Recursive function adding letter to keys one at a time
     """
 
-    print(decrypt(ciphertext, key))
+    print(decrypt(ciphertext, key)+'\n')
 
     undeciphered = [letter for letter in frequencies if not letter in key.keys()]
     unassigned = [letter for letter in ALPHABET if not letter in key.values()]
@@ -88,18 +86,29 @@ def improve_key(ciphertext, key, dict, frequencies):
             maxf = frequencies[letter]
             next = letter
 
-    best = [key, evaluate_key(ciphertext, key, dict)]
+    # Evaluate the next possible keys, adding one letter
+    best = [[key, evaluate_key(ciphertext, key, dict)]]
     nextkey = key.copy()
     for s in unassigned:
         nextkey[next] = s
         current = [nextkey, evaluate_key(ciphertext, nextkey, dict)]
-        print(s + str(current[1]/len(current[0])))
-        if best[1] < current[1]:
-            best = [nextkey.copy(), current[1]]
-            
+        if best[0][1] < current[1] and current[1] / len(current[0]) > 0.8:
+            best.append([nextkey.copy(), current[1]])
 
-    ans = improve_key(ciphertext, best[0], dict, frequencies)
-    return ans
+    # Remove current key from list of next ones
+    best.pop(0)
+    if best == []:
+        return None 
+    best= sorted(best, key=lambda x: x[1], reverse=True)  
+    ans = None  
+    i = 0
+    while True:
+        ans = improve_key(ciphertext, best[i][0], dict, frequencies)
+        if ans != None:
+            return ans
+        i+=1
+        if i >= len(best):
+            return None
 
 
 
@@ -111,7 +120,8 @@ def main():
 
     optkey = improve_key(ciphertext, {}, words, frequencies)
 
-    print(optkey)
+    print(optkey[0])
+    print(f"Score: {optkey[1]/len(optkey[0])}")
     print(decrypt(ciphertext, optkey[0]))
 
 
