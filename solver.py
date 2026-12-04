@@ -14,7 +14,7 @@ def load_text():
 def load_dictionary(path):
     """Opens a file containing a list of valid English words and returns as a set.
     """
-    ans = ["" for i in range(40)]
+    ans = ["" for i in range(46)]
     with open(path, 'r') as words:
         data = csv.reader(words)
         for row in data:
@@ -120,6 +120,10 @@ def main():
     frequencies = analyze_frequency(ciphertext)
 
     optkey = improve_key(ciphertext, {}, frequencies)
+
+    if optkey == None:
+        print("No suitable key found")
+        return
 
     print(optkey[0])
     print(f"Score: {optkey[1]/len(optkey[0])}")
