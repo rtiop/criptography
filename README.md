@@ -21,7 +21,7 @@ Using the 10k words dictionary, the solver manages to solve nearly all texts lon
 a suitable key.
 
 ## Contributing
-You are welcome to fork the repository and experiment with improving the algoritm or list of words.q
+You are welcome to fork the repository and experiment with improving the algoritm or list of words.
 
 ## Sources
 * `google-10000-english.txt` comes from the repo of the same name (https://github.com/first20hours/google-10000-english)
